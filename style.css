@@ -1,0 +1,321 @@
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0px;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #cadfe8;
+  background: -webkit-linear-gradient(135deg, #232526 0%, #414345 100%);
+  background: linear-gradient(135deg, #232526 0%, #414345 100%);
+  background-repeat: no-repeat;
+  color: #FFF;
+  overflow: hidden;
+}
+
+/* Background image layer with blur and continuous cinematic motion */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 120%;
+  height: 120%;
+  background: url('./spiderman.jpg') center center / cover no-repeat;
+  filter: blur(3px);
+  z-index: -2;
+  opacity: 0.5;
+  animation: cinematicDrift 45s ease-in-out infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Continuous cinematic horizontal drift - never stops in center */
+@keyframes cinematicDrift {
+  0% {
+    transform: translateX(-30px) scale(1.1);
+  }
+  50% {
+    transform: translateX(30px) scale(1.1);
+  }
+  100% {
+    transform: translateX(-30px) scale(1.1);
+  }
+}
+
+/* Cinematic vignette overlay for depth */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.3) 70%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+.vline
+{
+    position:fixed;
+    top: 0;
+    left: 50%;
+    height: 50vh;
+    width: 2px;
+    background-color: #FFF;
+    z-index: -1;
+    opacity: 0.5;
+    visibility: hidden;
+}
+.gsapWrapper {
+
+  visibility: hidden;
+
+  #wBody {
+
+    position: relative;
+    aspect-ratio: 1/1;
+
+    @media (orientation: landscape) {
+      width: 65vh;
+    }
+    @media (orientation: portrait) {
+      height: 65vw;
+    }
+
+
+    #watch {
+          
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1/1;
+      overflow: visible;
+      /* Glass effect circle - subtle and balanced */
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      border-radius: 50%;
+      box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.2);
+
+      svg {
+        overflow: visible;
+        width: 100%;
+        height: 100%;
+      }
+      
+    }
+
+  }
+
+}
+
+/* Music control button */
+#musicControl {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  color: white;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+#musicControl:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+#musicControl:active {
+  transform: scale(0.95);
+}
+
+/* Premium Social Watermark Buttons */
+.social-buttons {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  gap: 12px;
+  z-index: 1000;
+}
+
+.social-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-btn.github {
+  background: rgba(24, 23, 23, 0.4);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.social-btn.instagram {
+  background: linear-gradient(135deg, rgba(131, 58, 180, 0.3), rgba(253, 29, 29, 0.2));
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.social-btn:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.social-btn.github:hover {
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(24, 23, 23, 0.6);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.social-btn.instagram:hover {
+  color: rgba(255, 255, 255, 0.95);
+  background: linear-gradient(135deg, rgba(131, 58, 180, 0.5), rgba(253, 29, 29, 0.3));
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.social-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Slow panning animation for background - seamless loop (legacy, kept for compatibility) */
+@keyframes slowPan {
+  0% {
+    transform: translateX(-10%) scale(1.1);
+  }
+  100% {
+    transform: translateX(10%) scale(1.1);
+  }
+}
+
+/* Gears - light grey, semi-transparent, original shapes preserved */
+.cog {
+  fill: rgba(200, 200, 200, 0.5);
+  stroke: rgba(220, 220, 220, 0.7);
+  stroke-width: 0.3;
+  will-change: transform;
+}
+
+/* Clock numbers - solid white with subtle #a08cb0 outline for enhanced readability */
+#arabic, #clockNumbers {
+  fill: #ffffff;
+  font-weight: 700;
+  filter: drop-shadow(0 0.5px 1px #a08cb0)
+            drop-shadow(0 0 0.5px #a08cb0);
+}
+
+#clockNumbers {
+  /* Ensure numbers appear above background blur and gears */
+  isolation: isolate;
+}
+
+/* Mobile responsive - ensure numbers remain visible on all devices */
+@media (max-width: 768px) {
+  #arabic, #clockNumbers {
+    fill: #ffffff;
+    font-weight: 700;
+    filter: drop-shadow(0 0.5px 1px #a08cb0)
+              drop-shadow(0 0 0.5px #a08cb0);
+  }
+}
+
+/* Spider and thread line - always on top */
+#spider,
+#spider path,
+#spider g {
+  z-index: 10;
+}
+
+/* Spider thread line (vline) - in front of gears */
+.vline {
+  z-index: 5;
+}
+
+/* Mobile responsive support with GPU acceleration */
+@media (max-width: 768px) {
+  #musicControl {
+    bottom: 15px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+  }
+  
+  /* Social buttons responsive styling */
+  .social-buttons {
+    bottom: 15px;
+    left: 15px;
+    gap: 10px;
+  }
+  
+  .social-btn {
+    font-size: 0.65rem;
+    padding: 6px 11px;
+    letter-spacing: 0.5px;
+  }
+  
+  .gsapWrapper {
+    @media (orientation: landscape) {
+      width: 55vh;
+    }
+    @media (orientation: portrait) {
+      height: 55vw;
+    }
+  }
+  
+  /* Reduce heavy blur on mobile for better performance */
+  body::before {
+    filter: blur(2px);
+  }
+  
+  #watch {
+    backdrop-filter: blur(6px);
+    background: rgba(255, 255, 255, 0.12);
+  }
+  
+  /* Ensure smooth cinematic motion on mobile with GPU acceleration */
+  body::before {
+    will-change: transform;
+    transform: translateZ(0);
+  }
+}
